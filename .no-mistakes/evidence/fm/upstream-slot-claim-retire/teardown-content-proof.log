@@ -1,0 +1,2 @@
+ok - content fallback distinguishes unavailable Git proof, containment, conflicts, and unlanded content
+ok - worktree whose content already landed in the default branch is torn down (content fallback)
