@@ -1,0 +1,19 @@
+## default-off home (no state/.captain-input)
+$ fm-inbox.sh note hello from synthetic listener
+queued 1795906329-tbYDXD
+  hello from synthetic listener
+  firstmate will pick this up at its next check.
+[exit 0]
+queued note id: 1795906329-tbYDXD; captain-input present: no
+$ fm-inbox.sh input-receipts
+{"schema": "fm-input-receipts.v1", "registered": false, "records": []}
+[exit 0]
+$ fm-inbox.sh drain --ack ../bogus 1795906329-tbYDXD
+already-acked ../bogus
+acked 1795906329-tbYDXD
+[exit 0]
+## non-owner subscribe attempt (adversarial)
+$ fm-inbox.sh subscribe
+fm-inbox: only the owning session may change the input subscription
+[exit 1]
+captain-input present after refused subscribe: no
