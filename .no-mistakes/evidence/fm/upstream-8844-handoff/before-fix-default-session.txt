@@ -1,0 +1,3 @@
+1..1
+not ok - default herdr session: no retry submission
+exit=1

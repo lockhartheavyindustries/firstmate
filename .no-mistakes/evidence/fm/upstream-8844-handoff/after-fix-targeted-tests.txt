@@ -1,0 +1,36 @@
+1..4
+ok - hand-back retry reaches the inherited herdr pane when HERDR_SESSION is unset
+ok - a failed hand-back preserves a bounded copy of the owner's start output
+grep: /private/var/folders/s1/snlgw2717m5b9n40n4z1pt9r0000gn/T/fm-supervision-host.iemin1/handoff-herdr-doorbell/state/.supervision-handoff.log: No such file or directory
+grep: /private/var/folders/s1/snlgw2717m5b9n40n4z1pt9r0000gn/T/fm-supervision-host.iemin1/handoff-herdr-doorbell/state/.supervision-handoff.log: No such file or directory
+grep: /private/var/folders/s1/snlgw2717m5b9n40n4z1pt9r0000gn/T/fm-supervision-host.iemin1/handoff-herdr-doorbell/state/.supervision-handoff.log: No such file or directory
+grep: /private/var/folders/s1/snlgw2717m5b9n40n4z1pt9r0000gn/T/fm-supervision-host.iemin1/handoff-herdr-doorbell/state/.supervision-handoff.log: No such file or directory
+grep: /private/var/folders/s1/snlgw2717m5b9n40n4z1pt9r0000gn/T/fm-supervision-host.iemin1/handoff-herdr-doorbell/state/.supervision-handoff.log: No such file or directory
+grep: /private/var/folders/s1/snlgw2717m5b9n40n4z1pt9r0000gn/T/fm-supervision-host.iemin1/handoff-herdr-doorbell/state/.supervision-handoff.log: No such file or directory
+grep: /private/var/folders/s1/snlgw2717m5b9n40n4z1pt9r0000gn/T/fm-supervision-host.iemin1/handoff-herdr-doorbell/state/.supervision-handoff.log: No such file or directory
+grep: /private/var/folders/s1/snlgw2717m5b9n40n4z1pt9r0000gn/T/fm-supervision-host.iemin1/handoff-herdr-doorbell/state/.supervision-handoff.log: No such file or directory
+grep: /private/var/folders/s1/snlgw2717m5b9n40n4z1pt9r0000gn/T/fm-supervision-host.iemin1/handoff-herdr-doorbell/state/.supervision-handoff.log: No such file or directory
+grep: /private/var/folders/s1/snlgw2717m5b9n40n4z1pt9r0000gn/T/fm-supervision-host.iemin1/handoff-herdr-doorbell/state/.supervision-handoff.log: No such file or directory
+grep: /private/var/folders/s1/snlgw2717m5b9n40n4z1pt9r0000gn/T/fm-supervision-host.iemin1/handoff-herdr-doorbell/state/.supervision-handoff.log: No such file or directory
+grep: /private/var/folders/s1/snlgw2717m5b9n40n4z1pt9r0000gn/T/fm-supervision-host.iemin1/handoff-herdr-doorbell/state/.supervision-handoff.log: No such file or directory
+grep: /private/var/folders/s1/snlgw2717m5b9n40n4z1pt9r0000gn/T/fm-supervision-host.iemin1/handoff-herdr-doorbell/state/.supervision-handoff.log: No such file or directory
+grep: /private/var/folders/s1/snlgw2717m5b9n40n4z1pt9r0000gn/T/fm-supervision-host.iemin1/handoff-herdr-doorbell/state/.supervision-handoff.log: No such file or directory
+grep: /private/var/folders/s1/snlgw2717m5b9n40n4z1pt9r0000gn/T/fm-supervision-host.iemin1/handoff-herdr-doorbell/state/.supervision-handoff.log: No such file or directory
+grep: /private/var/folders/s1/snlgw2717m5b9n40n4z1pt9r0000gn/T/fm-supervision-host.iemin1/handoff-herdr-doorbell/state/.supervision-handoff.log: No such file or directory
+grep: /private/var/folders/s1/snlgw2717m5b9n40n4z1pt9r0000gn/T/fm-supervision-host.iemin1/handoff-herdr-doorbell/state/.supervision-handoff.log: No such file or directory
+grep: /private/var/folders/s1/snlgw2717m5b9n40n4z1pt9r0000gn/T/fm-supervision-host.iemin1/handoff-herdr-doorbell/state/.supervision-handoff.log: No such file or directory
+grep: /private/var/folders/s1/snlgw2717m5b9n40n4z1pt9r0000gn/T/fm-supervision-host.iemin1/handoff-herdr-doorbell/state/.supervision-handoff.log: No such file or directory
+ok - host+hook: hand-back retry submits only to the idle owning herdr pane without replacing human input
+grep: /private/var/folders/s1/snlgw2717m5b9n40n4z1pt9r0000gn/T/fm-supervision-host.iemin1/handoff-doorbell/state/.supervision-handoff.log: No such file or directory
+grep: /private/var/folders/s1/snlgw2717m5b9n40n4z1pt9r0000gn/T/fm-supervision-host.iemin1/handoff-doorbell/state/.supervision-handoff.log: No such file or directory
+grep: /private/var/folders/s1/snlgw2717m5b9n40n4z1pt9r0000gn/T/fm-supervision-host.iemin1/handoff-doorbell/state/.supervision-handoff.log: No such file or directory
+grep: /private/var/folders/s1/snlgw2717m5b9n40n4z1pt9r0000gn/T/fm-supervision-host.iemin1/handoff-doorbell/state/.supervision-handoff.log: No such file or directory
+grep: /private/var/folders/s1/snlgw2717m5b9n40n4z1pt9r0000gn/T/fm-supervision-host.iemin1/handoff-doorbell/state/.supervision-handoff.log: No such file or directory
+grep: /private/var/folders/s1/snlgw2717m5b9n40n4z1pt9r0000gn/T/fm-supervision-host.iemin1/handoff-doorbell/state/.supervision-handoff.log: No such file or directory
+grep: /private/var/folders/s1/snlgw2717m5b9n40n4z1pt9r0000gn/T/fm-supervision-host.iemin1/handoff-doorbell/state/.supervision-handoff.log: No such file or directory
+grep: /private/var/folders/s1/snlgw2717m5b9n40n4z1pt9r0000gn/T/fm-supervision-host.iemin1/handoff-doorbell/state/.supervision-handoff.log: No such file or directory
+grep: /private/var/folders/s1/snlgw2717m5b9n40n4z1pt9r0000gn/T/fm-supervision-host.iemin1/handoff-doorbell/state/.supervision-handoff.log: No such file or directory
+grep: /private/var/folders/s1/snlgw2717m5b9n40n4z1pt9r0000gn/T/fm-supervision-host.iemin1/handoff-doorbell/state/.supervision-handoff.log: No such file or directory
+grep: /private/var/folders/s1/snlgw2717m5b9n40n4z1pt9r0000gn/T/fm-supervision-host.iemin1/handoff-doorbell/state/.supervision-handoff.log: No such file or directory
+ok - host+hook: hand-back retry submits only to the idle owning pane without replacing human input
+FM_TEST_COMPLETE
