@@ -1,0 +1,10 @@
+$ shellcheck --version
+version: 0.11.0
+$ shellcheck -x bin/fm-guard.sh (head b0329cb8)
+exit=0 SC2178/SC2128 count=0
+$ shellcheck -x bin/fm-secondmate-reconcile.sh (head b0329cb8)
+exit=0 SC2178/SC2128 count=0
+$ shellcheck -x bin/fm-guard.sh (prior head b5b4a35a)
+SC2178/SC2128 count=3
+$ shellcheck -x bin/fm-secondmate-reconcile.sh (prior head b5b4a35a)
+SC2178/SC2128 count=5

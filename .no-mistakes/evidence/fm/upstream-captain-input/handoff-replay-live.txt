@@ -1,0 +1,15 @@
+== success path: shared record + two busy-path sidecars ==
+replay exit=0
+old-1: 0	old-gen	1	old-rec
+busy-1: 1	gen-a	2	rec-a
+busy-2: 2	gen-b	3	rec-b
+leftover pending files: 0
+== failure path: receipt write blocked for fail-1 ==
+replay exit=1 (expect 1)
+shared pending now: 3	fail-1	gen-c	4	rec-c
+sidecars left: 0
+replay after repair exit=0
+fail-1: 3	gen-c	4	rec-c
+leftover pending files: 0
+== empty: no pending ==
+replay exit=0
