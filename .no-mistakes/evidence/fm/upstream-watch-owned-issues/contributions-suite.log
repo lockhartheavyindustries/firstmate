@@ -1,0 +1,20 @@
+FM_TEST_BEGIN 2026-12-01T01:09:51Z tests/fm-contributions.test.sh family=snapshot-bearings expected_gate_skip=optional-binary
+ok - a declared settlement defers quietly while another command holds the task
+ok - a task settled by its first PR gets no closed event for its second closed PR
+ok - a declared release waits while the home is away and applies on the next attended poll
+ok - a declared release waits while another process holds the away-record lock
+ok - linking a follow-up PR keeps the declared policy valid
+ok - a closed PR of a task without a captain hold raises no event
+ok - a hold linked after the closure gets its own closed event once
+ok - retained delivery keeps its PR policy and interrupted settlement replays once
+ok - errored evidence, a different PR, and a changed question cannot settle a hold
+ok - forge events settle only declared questions and preserve unfinished work
+ok - disabled, unmatched, and superseded policies cannot settle a hold
+ok - only required-captain contributions are rows; other actors are counted
+ok - replaced-head verdict is stale and cannot create a captain requirement
+ok - unchecked ownership is disclosed and cannot prove silence
+ok - newest check with no verdict is distinct from passing and pending
+ok - new maintainer comment wakes once and stays pending until acknowledged
+ok - new maintainer review wakes once and stays pending until acknowledged
+ok - new maintainer inline wakes once and stays pending until acknowledged
+Terminated: 15             ( "$test_name" )
