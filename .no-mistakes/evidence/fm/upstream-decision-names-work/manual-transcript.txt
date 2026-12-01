@@ -1,0 +1,158 @@
+$ fm-captain-hold.sh hold sample-pick-call --title Pick the sorting option --reason captain pick pending --repo sample
+sample-pick-call
+[exit 0]
+$ fm-captain-hold.sh answer sample-pick-call --decision-file <home>/pick.txt
+fm-captain-hold: a closing answer must name the work it starts: pass --starts <work-task-id> or --no-work <reason> (or --release when this held item is itself the work)
+[exit 1]
+$ fm-captain-hold.sh answer sample-pick-call --decision-file <home>/pick.txt --no-work   
+fm-captain-hold: --no-work needs a non-empty reason
+[exit 1]
+$ fm-captain-hold.sh answer sample-pick-call --decision-file <home>/pick.txt --starts sample-missing
+fm-captain-hold: --starts sample-missing names no work item in this home's configured backlog (data directory <home>/data); file the work first
+[exit 1]
+$ fm-captain-hold.sh answer sample-pick-call --decision-file <home>/pick.txt --starts sample-pick-call
+fm-captain-hold: --starts sample-pick-call names the call being closed; use --release when this held item is itself the work
+[exit 1]
+$ tasks-axi add sample-old Old build --kind ship --repo sample
+ok: added sample-old (ship, repo sample) -> Queued
+task:
+  id: sample-old
+  title: Old build
+  state: queued
+  blocked: no
+  blocked_by: none
+  held: no
+  hold_reason: "-"
+  hold_kind: "-"
+  hold_until: "-"
+  kind: ship
+  repo: sample
+  priority: "-"
+  created: 2026-11-30
+  closed: "-"
+  deps: none
+  links: none
+  body: ""
+help[2]:
+  - Run `tasks-axi start sample-old` to move it to in flight
+  - Run `tasks-axi block sample-old --by <other>` to record a dependency
+[exit 0]
+$ tasks-axi done sample-old
+ok: done sample-old -> Done
+help[1]:
+  - Run `tasks-axi ready` to dispatch work unblocked by this
+[exit 0]
+$ fm-captain-hold.sh answer sample-pick-call --decision-file <home>/pick.txt --starts sample-old
+fm-captain-hold: --starts sample-old is already done; name the open work this answer starts
+[exit 1]
+$ tasks-axi add sample-build Build option B --kind ship --repo sample
+ok: added sample-build (ship, repo sample) -> Queued
+task:
+  id: sample-build
+  title: Build option B
+  state: queued
+  blocked: no
+  blocked_by: none
+  held: no
+  hold_reason: "-"
+  hold_kind: "-"
+  hold_until: "-"
+  kind: ship
+  repo: sample
+  priority: "-"
+  created: 2026-11-30
+  closed: "-"
+  deps: none
+  links: none
+  body: ""
+help[2]:
+  - Run `tasks-axi start sample-build` to move it to in flight
+  - Run `tasks-axi block sample-build --by <other>` to record a dependency
+[exit 0]
+$ fm-captain-hold.sh answer sample-pick-call --decision-file <home>/pick.txt --starts sample-build
+answered: sample-pick-call
+[exit 0]
+$ tasks-axi show sample-pick-call --full
+task:
+  id: sample-pick-call
+  title: Pick the sorting option
+  state: done
+  blocked: no
+  blocked_by: none
+  held: no
+  hold_reason: "fm-hold-v1:Y2FwdGFpbiBwaWNrIHBlbmRpbmc="
+  hold_kind: captain
+  hold_until: "-"
+  kind: captain
+  repo: sample
+  priority: "-"
+  created: "-"
+  closed: 2026-11-30
+  deps: none
+  links: none
+  body: "Resolution recorded by fm-captain-hold.\nDecision digest: 333436568a37cef440680b4dc69dff45ff2e21af790a376a469f7aacf3e93ea2\nResolution mode: answered\nStarts: sample-build\n\nCaptain decision:\nBuild option B."
+[exit 0]
+$ tasks-axi done sample-build
+ok: done sample-build -> Done
+help[1]:
+  - Run `tasks-axi ready` to dispatch work unblocked by this
+[exit 0]
+$ fm-captain-hold.sh answer sample-pick-call --decision-file <home>/pick.txt --starts sample-build
+answered: sample-pick-call
+[exit 0]
+$ fm-captain-hold.sh hold sample-info-call --title Confirm report --reason confirm pending --repo sample
+sample-info-call
+[exit 0]
+$ fm-captain-hold.sh answer sample-info-call --decision-file <home>/info.txt --no-work confirmation only
+answered: sample-info-call
+[exit 0]
+$ tasks-axi show sample-info-call --full
+task:
+  id: sample-info-call
+  title: Confirm report
+  state: done
+  blocked: no
+  blocked_by: none
+  held: no
+  hold_reason: "fm-hold-v1:Y29uZmlybSBwZW5kaW5n"
+  hold_kind: captain
+  hold_until: "-"
+  kind: captain
+  repo: sample
+  priority: "-"
+  created: "-"
+  closed: 2026-11-30
+  deps: none
+  links: none
+  body: "Resolution recorded by fm-captain-hold.\nDecision digest: 0cffe385633a31d43d4777ab8526029624016ad13a42f1a8d8d40004c8770f72\nResolution mode: answered\nNo work: confirmation only\n\nCaptain decision:\nLooks right."
+[exit 0]
+$ tasks-axi add sample-held Held build --kind ship --repo sample
+ok: added sample-held (ship, repo sample) -> Queued
+task:
+  id: sample-held
+  title: Held build
+  state: queued
+  blocked: no
+  blocked_by: none
+  held: no
+  hold_reason: "-"
+  hold_kind: "-"
+  hold_until: "-"
+  kind: ship
+  repo: sample
+  priority: "-"
+  created: 2026-11-30
+  closed: "-"
+  deps: none
+  links: none
+  body: ""
+help[2]:
+  - Run `tasks-axi start sample-held` to move it to in flight
+  - Run `tasks-axi block sample-held --by <other>` to record a dependency
+[exit 0]
+$ fm-captain-hold.sh hold sample-held --reason captain go needed
+sample-held
+[exit 0]
+$ fm-captain-hold.sh answer sample-held --decision-file <home>/go.txt --release
+released: sample-held
+[exit 0]
