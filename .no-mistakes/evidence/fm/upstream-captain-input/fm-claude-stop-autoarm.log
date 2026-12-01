@@ -79,11 +79,6 @@ RC=2
 ok - a busy queue lock defers the input handoff receipt without cancelling the rewake
 RC=2
 ok - a failed handoff write does not cancel the rewake or wedge acknowledgement and is recorded after repair
-ok - auto-arm: inert with no session lock
-ok - auto-arm: inert without arm, rewake, or lock replacement when another live harness owns the home
-ok - auto-arm: concurrent firings admit one owner and one rewake translation
-ok - auto-arm: TERM mid-arm commits a durable failure and exits 2 for rewake
-ok - subscribed input survives timeout and re-arms on the next Stop
-ok - auto-arm: a superseded owner goes silent - one supersession episode, one translation, no held mutex
-ok - auto-arm: mid-cycle AFK hands triage to the daemon with no rewake
-exit=0
+RC=2
+RC=2
+ok - a failed generation commit receipt does not cancel the rewake
