@@ -1,0 +1,23 @@
+== test_issue_reply_opt_in_baseline
+ok - issue reply opt-in preserves default maintainer wakes and baselines old outside replies once
+RESULT test_issue_reply_opt_in_baseline: ok
+== test_enrolled_issue_replies
+ok - an issue the home opened wakes once for another account and settles when closed
+RESULT test_enrolled_issue_replies: ok
+== test_linked_issue_keeps_maintainer_filter
+ok - a linked ticket opened by someone else wakes only for maintainer replies
+RESULT test_linked_issue_keeps_maintainer_filter: ok
+== test_ready_issue_wake
+ok - ready-for-pr on a filed issue becomes a planning wake
+RESULT test_ready_issue_wake: ok
+== test_fresh_issue_requires_maintainer
+ok - a fresh open issue remains measured maintainer triage
+RESULT test_fresh_issue_requires_maintainer: ok
+== test_issue_timeline_and_exact_ack
+ok - a transient ready-for-pr label wakes and its exact acknowledgement survives replay
+RESULT test_issue_timeline_and_exact_ack: ok
+== test_comment_wake
+ok - new maintainer comment wakes once and stays pending until acknowledged
+RESULT test_comment_wake: ok
+failures=0
+timeout 400 bash "$D/t.sh"  7.26s user 9.52s system 93% cpu 17.994 total
