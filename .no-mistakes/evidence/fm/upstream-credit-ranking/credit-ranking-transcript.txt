@@ -1,0 +1,72 @@
+=== S1 no credit_floor_usd anywhere: Venice stays eligible, unranked (upstream default unchanged)
+exit=0
+  status: clear
+  candidate: claude:sonnet  provider=claude  scope=all_models  remaining=79%  spendPriority=-0.4627  runway=projected_exhaustion  -> eligible
+  candidate: cursor:cursor-grok-4.6-medium  provider=cursor  scope=all_models  remaining=91%  spendPriority=0  runway=through_reset  -> eligible
+  candidate: kimi:kimi-code/k3  provider=kimi  -> eligible, unranked: provider kimi unmeasured (unknown): disclosed uncertainty
+  candidate: opencode:venice/sample-model  provider=venice  -> eligible, unranked: provider venice unmeasured (unknown): disclosed uncertainty
+  profile: --harness 'cursor' --model 'cursor-grok-4.6-medium'
+
+=== S2 floor $5, Venice pool 2+1+3.25+2=$8.25, cursor spendPriority=0: Venice wins
+exit=0
+  status: clear
+  candidate: claude:sonnet  provider=claude  scope=all_models  remaining=79%  spendPriority=-0.4627  runway=projected_exhaustion  -> eligible
+  candidate: cursor:cursor-grok-4.6-medium  provider=cursor  scope=all_models  remaining=91%  spendPriority=0  runway=through_reset  -> eligible
+  candidate: kimi:kimi-code/k3  provider=kimi  -> eligible, unranked: provider kimi unmeasured (unknown): disclosed uncertainty
+  candidate: opencode:venice/sample-model  provider=venice  pool=$8.25 (825 credits)  credit_floor=$5.00  -> eligible, credit pool above floor: ranks after positive spendPriority
+  profile: --harness 'opencode' --model 'venice/sample-model'
+
+=== S3 cursor spendPriority=+0.7597 (allowance would go unused): cursor wins, Venice ranked behind
+exit=0
+  status: clear
+  candidate: claude:sonnet  provider=claude  scope=all_models  remaining=79%  spendPriority=-0.4627  runway=projected_exhaustion  -> eligible
+  candidate: cursor:cursor-grok-4.6-medium  provider=cursor  scope=all_models  remaining=91%  spendPriority=0.7597  runway=through_reset  -> eligible
+  candidate: kimi:kimi-code/k3  provider=kimi  -> eligible, unranked: provider kimi unmeasured (unknown): disclosed uncertainty
+  candidate: opencode:venice/sample-model  provider=venice  pool=$8.25 (825 credits)  credit_floor=$5.00  -> eligible, credit pool above floor: ranks after positive spendPriority
+  profile: --harness 'cursor' --model 'cursor-grok-4.6-medium'
+
+=== S4 cursor overdrawn spendPriority=-0.2: Venice wins
+exit=0
+  status: clear
+  candidate: claude:sonnet  provider=claude  scope=all_models  remaining=79%  spendPriority=-0.4627  runway=projected_exhaustion  -> eligible
+  candidate: cursor:cursor-grok-4.6-medium  provider=cursor  scope=all_models  remaining=91%  spendPriority=-0.2  runway=through_reset  -> eligible
+  candidate: kimi:kimi-code/k3  provider=kimi  -> eligible, unranked: provider kimi unmeasured (unknown): disclosed uncertainty
+  candidate: opencode:venice/sample-model  provider=venice  pool=$8.25 (825 credits)  credit_floor=$5.00  -> eligible, credit pool above floor: ranks after positive spendPriority
+  profile: --harness 'opencode' --model 'venice/sample-model'
+
+=== S5 pool exactly $5.00 at floor $5: not eligible
+exit=0
+  status: clear
+  candidate: claude:sonnet  provider=claude  scope=all_models  remaining=79%  spendPriority=-0.4627  runway=projected_exhaustion  -> eligible
+  candidate: cursor:cursor-grok-4.6-medium  provider=cursor  scope=all_models  remaining=91%  spendPriority=0  runway=through_reset  -> eligible
+  candidate: kimi:kimi-code/k3  provider=kimi  -> eligible, unranked: provider kimi unmeasured (unknown): disclosed uncertainty
+  candidate: opencode:venice/sample-model  provider=venice  pool=$5.00 (500 credits)  credit_floor=$5.00  -> not eligible: credit pool $5.00 at or below floor $5.00
+  profile: --harness 'cursor' --model 'cursor-grok-4.6-medium'
+
+=== S6 top-level floor $40, profile floor $6: profile wins, Venice ranked
+exit=0
+  status: clear
+  candidate: claude:sonnet  provider=claude  scope=all_models  remaining=79%  spendPriority=-0.4627  runway=projected_exhaustion  -> eligible
+  candidate: cursor:cursor-grok-4.6-medium  provider=cursor  scope=all_models  remaining=91%  spendPriority=0  runway=through_reset  -> eligible
+  candidate: kimi:kimi-code/k3  provider=kimi  -> eligible, unranked: provider kimi unmeasured (unknown): disclosed uncertainty
+  candidate: opencode:venice/sample-model  provider=venice  pool=$8.25 (825 credits)  credit_floor=$6.00  -> eligible, credit pool above floor: ranks after positive spendPriority
+  profile: --harness 'opencode' --model 'venice/sample-model'
+
+=== S7 sibling isolation + zero floor: only DeepSeek opts in
+exit=0
+  status: clear
+  candidate: claude:sonnet  provider=claude  scope=all_models  remaining=79%  spendPriority=-0.4627  runway=projected_exhaustion  -> eligible
+  candidate: cursor:cursor-grok-4.6-medium  provider=cursor  scope=all_models  remaining=91%  spendPriority=0  runway=through_reset  -> eligible
+  candidate: kimi:kimi-code/k3  provider=kimi  -> eligible, unranked: provider kimi unmeasured (unknown): disclosed uncertainty
+  candidate: opencode:venice/sample-model  provider=venice  -> eligible, unranked: provider venice unmeasured (unknown): disclosed uncertainty
+  candidate: opencode:deepseek/sample-model  provider=deepseek  pool=$1.00  credit_floor=$0.00  -> eligible, credit pool above floor: ranks after positive spendPriority
+  profile: --harness 'opencode' --model 'deepseek/sample-model'
+
+=== S8 adversarial: negative floor
+exit=2
+stderr: error: malformed rules file: /private/var/folders/s1/snlgw2717m5b9n40n4z1pt9r0000gn/T/fm-dispatch-resolve.f6xhOg/home/config/crew-dispatch.json - credit_floor_usd must be a number of at least 0 when present
+
+=== S9 adversarial: string floor
+exit=2
+stderr: error: malformed rules file: /private/var/folders/s1/snlgw2717m5b9n40n4z1pt9r0000gn/T/fm-dispatch-resolve.f6xhOg/home/config/crew-dispatch.json - credit_floor_usd must be a number of at least 0 when present
+

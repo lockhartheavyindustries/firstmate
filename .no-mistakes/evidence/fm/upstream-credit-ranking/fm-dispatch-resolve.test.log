@@ -1,7 +1,8 @@
+ok - credit pool: ranking and exclusion require a configured floor
 ok - credit pool: Venice above the floor wins when no subscription allowance would go unused
 ok - credit pool: a subscription whose allowance would go unused ranks first
 ok - credit pool: at or below the floor is not eligible
-ok - credit pool: credit_floor_usd per profile, then top level, then 5
+ok - credit pool: a profile credit_floor_usd overrides the top-level floor
 ok - credit pool: no usd balance, or a non-credit window, stays unranked as before
 ok - credit pool: several pools above the floor resolve in declared order
 ok - credit pool: USD wallets, quota constraints and provider preference
@@ -76,4 +77,4 @@ ok - shared-quota bypasses an unmet profile-level floor: the first declared prof
 ok - shared-quota keeps preferred_provider narrowing: the preferred family wins in declared order with no quota call
 ok - shared_quota false keeps the unchanged quota-ranked behavior
 # all fm-dispatch-resolve tests passed
-bash tests/fm-dispatch-resolve.test.sh  23.55s user 34.57s system 46% cpu 2:06.26 total
+bash tests/fm-dispatch-resolve.test.sh  15.15s user 19.19s system 68% cpu 49.992 total
