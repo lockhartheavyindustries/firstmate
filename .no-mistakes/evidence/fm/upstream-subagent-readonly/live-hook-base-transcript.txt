@@ -1,0 +1,3 @@
+== BASE upstream 8bfcc883 (reproduces the denial) ==
+Agent Explore                        rc=2 stdout=<empty> stderr={"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny"},"systemMessage":"[subagent-di
+Agent web-fetch                      rc=2 stdout=<empty> stderr={"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny"},"systemMessage":"[subagent-di
