@@ -1,0 +1,17 @@
+== test_issue_reply_opt_in_baseline
+ok - issue reply opt-in preserves default maintainer wakes and baselines old outside replies once
+== test_enrolled_issue_replies
+ok - an issue the home opened wakes once for another account and settles when closed
+== test_linked_issue_keeps_maintainer_filter
+ok - a linked ticket opened by someone else wakes only for maintainer replies
+== test_signal_key_without_shasum
+ok - a host without shasum keys contribution signals with sha256sum
+== test_ready_issue_wake
+ok - ready-for-pr on a filed issue becomes a planning wake
+== test_fresh_issue_requires_maintainer
+ok - a fresh open issue remains measured maintainer triage
+== test_issue_timeline_and_exact_ack
+ok - a transient ready-for-pr label wakes and its exact acknowledgement survives replay
+== test_comment_wake
+ok - new maintainer comment wakes once and stays pending until acknowledged
+failures=0
