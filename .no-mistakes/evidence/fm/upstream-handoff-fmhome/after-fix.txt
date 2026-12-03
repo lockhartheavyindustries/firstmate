@@ -1,0 +1,4 @@
+1..2
+ok - host+hook: the hand-back owner starts and records itself from a session environment with no exported FM_HOME
+ok - host+hook: an acknowledged hand-back at the turn keeps its pass-through row
+FM_TEST_COMPLETE

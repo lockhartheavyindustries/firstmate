@@ -1,0 +1,13 @@
+diff --git a/bin/fm-supervision-host.sh b/bin/fm-supervision-host.sh
+index f9012990..8980f4ea 100755
+--- a/bin/fm-supervision-host.sh
++++ b/bin/fm-supervision-host.sh
+@@ -753,7 +753,7 @@ acknowledged_handback() {  # [extra output lines]; returns only when disabled
+   set -m
+   # The owner's first guard requires FM_HOME, and a real Claude Stop hook
+   # environment does not export it: pass the home this host resolved itself.
+-  FM_HOME="$FM_HOME" FM_SUPERVISION_HOST_READY_TIMEOUT="$READY_TIMEOUT" \
++  FM_SUPERVISION_HOST_READY_TIMEOUT="$READY_TIMEOUT" \
+     nohup "$SCRIPT_DIR/fm-supervision-handoff.sh" "$GEN" "$predecessor" > "$out" 2>&1 </dev/null &
+   pid=$!
+   set +m

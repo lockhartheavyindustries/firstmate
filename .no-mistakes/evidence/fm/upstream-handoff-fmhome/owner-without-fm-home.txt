@@ -1,0 +1,3 @@
+$ env -u FM_HOME bin/fm-supervision-handoff.sh 1 0
+bin/fm-supervision-handoff.sh: line 31: FM_HOME: parameter null or not set
+exit=1
