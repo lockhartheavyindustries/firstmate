@@ -1,0 +1,2 @@
+$ fm-fleet-snapshot.sh --contribution-input | fm-contributions.sh snapshot - --all
+{"url":"https://github.com/o/r/issues/9","kind":"issue","actor":"fleet","reason":"incoming issue reply needs triage"}

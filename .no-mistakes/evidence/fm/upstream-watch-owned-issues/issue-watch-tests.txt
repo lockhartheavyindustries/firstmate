@@ -1,0 +1,7 @@
+ok - an issue the home opened wakes once for another account and settles when closed
+ok - issue reply opt-in preserves default maintainer wakes and baselines old outside replies once
+ok - a linked ticket opened by someone else wakes only for maintainer replies
+ok - ready-for-pr on a filed issue becomes a planning wake
+ok - a fresh open issue remains measured maintainer triage
+ok - new maintainer comment wakes once and stays pending until acknowledged
+failures=0

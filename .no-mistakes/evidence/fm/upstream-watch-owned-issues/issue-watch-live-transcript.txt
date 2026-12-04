@@ -1,0 +1,27 @@
+$ fm-contributions.sh enroll filed https://github.com/o/r/issues/9
+exit=0
+{"url":"https://github.com/o/r/issues/9","kind":"issue","observation":null}
+$ fm-contributions.sh enroll filed https://example.com/o/r/issues/9   # adversarial: non-github
+fm-contributions: enroll needs a canonical github.com PR or issue URL
+exit=1
+
+# Flag OFF: outside reply on home-opened issue, plus a maintainer
+contribution-wake: check: contributions filed 0cfde80bfdbc31c004de06e06ad72def8737e922791840f3a309a239d3a08705
+pending=[{"author":"maint","outside_reply":null}] wakes=1
+
+# Flag ON (touch config/contribution-issue-replies): first enabled poll baselines old outside replies
+pending=[{"author":"maint","outside_reply":null}] wakes=1
+
+# New outside reply + the home account own comment (case differs)
+contribution-wake: check: contributions filed 06cbac78bd85b5e4d4795920d6bc4a2c79f0958e0706d4b3bf0122be6bfd4343
+pending=[{"author":"maint","outside_reply":null},{"author":"newcomer","outside_reply":true}] wakes=2
+# repeat poll (no new events)
+pending=[{"author":"maint","outside_reply":null},{"author":"newcomer","outside_reply":true}] wakes=2
+$ fm-bearings-snapshot reason for the issue row
+[]
+$ fm-contributions.sh owned   # issue must not appear
+[]
+
+$ fm-contributions.sh owned --include-issues
+[]
+exit=0
