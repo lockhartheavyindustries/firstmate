@@ -1,0 +1,7 @@
+$ fm-inbox.sh input-receipts (default-off home)
+{"schema": "fm-input-receipts.v1", "registered": false, "records": []}
+exit=0
+$ fm-inbox.sh subscribe (no session lock owned)
+fm-inbox: only the owning session may change the input subscription
+exit=1
+captain-input present: no

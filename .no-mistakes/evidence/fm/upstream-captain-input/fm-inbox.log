@@ -17,6 +17,6 @@ ok - drain --ack still moves the note to handled
 ok - idle demand, owner refusal, body-free notification, and one shared acknowledgement
 ok - non-session drain actors retire subscribed input rows without a receipt
 ok - input handed off while subscribed keeps its receipt after unsubscription
+ok - a deferred handoff keeps owner-only handling after unsubscription
 ok - subscribed idle watcher wakes before the unchanged fleet poll and retains simultaneous sources
 ok - input is delivered between bounded checks without reducing the fleet poll
-EXIT=0

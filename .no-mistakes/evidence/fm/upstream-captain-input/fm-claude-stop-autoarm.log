@@ -64,6 +64,7 @@ ok - auto-arm: a wake the host hands back beside a quiet record carries no away 
 ok - auto-arm: without the host the rewake banner is unchanged, eight wake lines at most
 ok - auto-arm: a host handback delivers every host line, while its wake lines keep their cap
 ok - auto-arm: a host that stood down closes silently without a retry
+ok - auto-arm: a branch-outcome hand-back rewakes main after its turn ended the need, and nothing else does
 ok - auto-arm: a host rewake refused on an acknowledged marker opens no failure episode
 ok - auto-arm: a lost host hand-back notifies once per failure episode
 ok - auto-arm: a lost host hand-back on an announced marker notifies once per failure episode
@@ -82,3 +83,10 @@ ok - a failed handoff write does not cancel the rewake or wedge acknowledgement 
 RC=2
 RC=2
 ok - a failed generation commit receipt does not cancel the rewake
+ok - auto-arm: inert with no session lock
+ok - auto-arm: inert without arm, rewake, or lock replacement when another live harness owns the home
+ok - auto-arm: concurrent firings admit one owner and one rewake translation
+ok - auto-arm: TERM mid-arm commits a durable failure and exits 2 for rewake
+ok - subscribed input survives timeout and re-arms on the next Stop
+ok - auto-arm: a superseded owner goes silent - one supersession episode, one translation, no held mutex
+ok - auto-arm: mid-cycle AFK hands triage to the daemon with no rewake

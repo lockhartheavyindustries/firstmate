@@ -1,0 +1,5 @@
+fm-watch-meta-index exit=0
+fm-inbox exit=0
+fm-progress-sweep exit=0
+fm-claude-stop-autoarm exit=0
+fm-watch-arm exit=0
