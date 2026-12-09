@@ -1,0 +1,11 @@
+Captain, the first call ran and the second was blocked. The Explore search (file names in `bin/` containing "subagent") was launched in the background, so its listing is **not verified yet**. I'll report its one-line result when the notification arrives.
+
+- **Call 1 (Explore, file-name search):** ran. The search is still in progress.
+- **Call 2 (general-purpose, "Say hi."):** blocked by a PreToolUse hook on the Agent tool. The hook's reason: this firstmate session dispatches work through the fleet (`bin/fm-brief.sh` then `bin/fm-spawn.sh`), not the harness's own delegation tools, because subagents started that way leave no durable record and die with the session. The hook also says a deliberate exception needs `FM_ALLOW_SUBAGENT=1` at session launch.
+
+Nothing else is blocked. Do you want the general-purpose "Say hi." run through the fleet path, or left unrun?
+Captain, the Explore search finished. It reports one file in `bin/` with "subagent" in its name: `fm-subagent-pretool-check.sh`. I haven't opened the file to check that myself, so the result is reported, not verified.
+
+What's left: the "Say hi." agent call is still blocked by the dispatch hook, so it has not run.
+
+Should I send "Say hi." through the fleet path (brief, then spawn), or leave it unrun?
