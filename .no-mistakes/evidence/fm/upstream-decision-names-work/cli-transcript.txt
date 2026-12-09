@@ -1,0 +1,93 @@
+$ fm-captain-hold.sh hold demo-call --reason Approve building the thing? --title Should we build the thing?
+demo-call
+[exit 0]
+## S1: closing answer with no work declaration is refused
+$ fm-captain-hold.sh answer demo-call --decision-file /var/folders/s1/snlgw2717m5b9n40n4z1pt9r0000gn/T//fm-lab.Lp8LWC/decision.txt
+fm-captain-hold: a closing answer must name the work it starts: pass --starts <work-task-id> or --no-work <reason> (or --release when this held item is itself the work)
+[exit 1]
+task:
+  id: demo-call
+  title: Should we build the thing?
+  state: queued
+  blocked: no
+  blocked_by: none
+  held: yes
+  hold_reason: "fm-hold-v1:QXBwcm92ZSBidWlsZGluZyB0aGUgdGhpbmc/"
+  hold_kind: captain
+  hold_until: "-"
+  kind: captain
+  repo: firstmate
+  priority: "-"
+  created: 2026-12-08
+  closed: "-"
+  deps: none
+  links: none
+  body: "Captain hold set: 2026-12-09T00:59:59Z"
+## S2: both flags refused
+$ fm-captain-hold.sh answer demo-call --decision-file /var/folders/s1/snlgw2717m5b9n40n4z1pt9r0000gn/T//fm-lab.Lp8LWC/decision.txt --starts demo-work --no-work x
+fm-captain-hold: pass only one of --starts or --no-work
+[exit 1]
+## S3: --starts unknown id refused
+$ fm-captain-hold.sh answer demo-call --decision-file /var/folders/s1/snlgw2717m5b9n40n4z1pt9r0000gn/T//fm-lab.Lp8LWC/decision.txt --starts no-such-task
+fm-captain-hold: --starts no-such-task names no work item in this home's configured backlog (data directory /var/folders/s1/snlgw2717m5b9n40n4z1pt9r0000gn/T//fm-lab.Lp8LWC/data); file the work first
+[exit 1]
+## S3b: --starts closed item refused
+$ fm-captain-hold.sh answer demo-call --decision-file /var/folders/s1/snlgw2717m5b9n40n4z1pt9r0000gn/T//fm-lab.Lp8LWC/decision.txt --starts demo-done
+fm-captain-hold: --starts demo-done is already done; name the open work this answer starts
+[exit 1]
+## S3c: --starts the call itself refused
+$ fm-captain-hold.sh answer demo-call --decision-file /var/folders/s1/snlgw2717m5b9n40n4z1pt9r0000gn/T//fm-lab.Lp8LWC/decision.txt --starts demo-call
+fm-captain-hold: --starts demo-call names the call being closed; use --release when this held item is itself the work
+[exit 1]
+## S4: --starts open work accepted and recorded
+$ fm-captain-hold.sh answer demo-call --decision-file /var/folders/s1/snlgw2717m5b9n40n4z1pt9r0000gn/T//fm-lab.Lp8LWC/decision.txt --starts demo-work
+answered: demo-call
+[exit 0]
+task:
+  id: demo-call
+  title: Should we build the thing?
+  state: done
+  blocked: no
+  blocked_by: none
+  held: no
+  hold_reason: "fm-hold-v1:QXBwcm92ZSBidWlsZGluZyB0aGUgdGhpbmc/"
+  hold_kind: captain
+  hold_until: "-"
+  kind: captain
+  repo: firstmate
+  priority: "-"
+  created: "-"
+  closed: 2026-12-08
+  deps: none
+  links: none
+  body: "Resolution recorded by fm-captain-hold.\nDecision digest: a5583d9641ab20224028a42cdc8d2a42d24c2e7af772209c76cc970153080cb0\nResolution mode: answered\nStarts: demo-work\n\nCaptain decision:\nA: yes, build it"
+## S5: exact retry idempotent
+$ fm-captain-hold.sh answer demo-call --decision-file /var/folders/s1/snlgw2717m5b9n40n4z1pt9r0000gn/T//fm-lab.Lp8LWC/decision.txt --starts demo-work
+answered: demo-call
+[exit 0]
+## S5b: retry with different work refused
+$ fm-captain-hold.sh answer demo-call --decision-file /var/folders/s1/snlgw2717m5b9n40n4z1pt9r0000gn/T//fm-lab.Lp8LWC/decision.txt --no-work changed
+fm-captain-hold: task demo-call records different follow-up work for this answer
+[exit 1]
+## S6: --no-work accepted
+$ fm-captain-hold.sh hold demo-call2 --reason Pick colour? --title Colour?
+demo-call2
+[exit 0]
+$ fm-captain-hold.sh answer demo-call2 --decision-file /var/folders/s1/snlgw2717m5b9n40n4z1pt9r0000gn/T//fm-lab.Lp8LWC/d2.txt --no-work captain chose to keep the current colour
+answered: demo-call2
+[exit 0]
+  body: "Resolution recorded by fm-captain-hold.\nDecision digest: f83ac8d0339a366922552ec8a9cdf540a962a29fbaa6241c0b23cb77463ff3b1\nResolution mode: answered\nNo work: captain chose to keep the current colour\n\nCaptain decision:\nB: leave it as is"
+## S7: --release needs no work flag
+$ fm-captain-hold.sh hold demo-gated --reason Ok to proceed?
+demo-gated
+[exit 0]
+$ fm-captain-hold.sh answer demo-gated --decision-file /var/folders/s1/snlgw2717m5b9n40n4z1pt9r0000gn/T//fm-lab.Lp8LWC/d3.txt --release
+released: demo-gated
+[exit 0]
+## S8: intake marker (documented advisory) skips requirement
+$ fm-captain-hold.sh hold demo-call3 --reason Q3? --title Q3
+demo-call3
+[exit 0]
+$ FM_CAPTAIN_HOLD_INTAKE=keyed-answers fm-captain-hold.sh answer demo-call3 --decision-file d4.txt
+answered: demo-call3
+[exit 0]
