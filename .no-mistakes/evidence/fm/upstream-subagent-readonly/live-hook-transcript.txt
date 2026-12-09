@@ -1,18 +1,17 @@
-== HEAD (57a47352) ==
-Agent Explore (allow expected)                   rc=0 stdout=<empty> stderr=
-Agent web-fetch (allow expected)                 rc=0 stdout=<empty> stderr=
-Agent Explore isolation:null (allow)             rc=0 stdout=<empty> stderr=
-Agent general-purpose (deny)                     rc=2 stdout=<empty> stderr={"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny"},"systemMessage":"[subagent-di
-Agent no subagent_type (deny)                    rc=2 stdout=<empty> stderr={"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny"},"systemMessage":"[subagent-di
-Agent explore lowercase (deny)                   rc=2 stdout=<empty> stderr={"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny"},"systemMessage":"[subagent-di
-Agent 'Explore ' trailing space (deny)           rc=2 stdout=<empty> stderr={"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny"},"systemMessage":"[subagent-di
-Agent subagent_type array (deny)                 rc=2 stdout=<empty> stderr={"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny"},"systemMessage":"[subagent-di
-Agent Explore isolation:worktree (deny)          rc=2 stdout=<empty> stderr={"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny"},"systemMessage":"[subagent-di
-Agent Explore isolation:remote (deny)            rc=2 stdout=<empty> stderr={"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny"},"systemMessage":"[subagent-di
-Task Explore (deny)                              rc=2 stdout=<empty> stderr={"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny"},"systemMessage":"[subagent-di
-Workflow (deny)                                  rc=2 stdout=<empty> stderr={"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny"},"systemMessage":"[subagent-di
-Grok toolName Agent Explore (deny)               rc=2 stdout=<empty> stderr={"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny"},"systemMessage":"[subagent-di
-no --claude Agent Explore (deny, grok stdout): rc=2 stdout={"decision":"deny","reason":"[subagent-dispatch] the firstmate primary dispatches through 
---tool Agent CLI mode (deny): rc=2 stdout=<empty>
-Bash (allow)                                     rc=0 stdout=<empty> stderr=
-malformed JSON (fail open)                       rc=0 stdout=<empty> stderr=
+== home: plain-checkout primary /var/folders/s1/snlgw2717m5b9n40n4z1pt9r0000gn/T//fm-live.IK5Axd (no opt-in flag) ==
+Agent Explore, no flag                                     exit=2 stdout_bytes=0 decision=deny
+Agent web-fetch, no flag                                   exit=2 stdout_bytes=0 decision=deny
+== touched config/allow-claude-readonly-agents ==
+Agent Explore                                              exit=0 stdout_bytes=0 decision=allow(no output)
+Agent web-fetch                                            exit=0 stdout_bytes=0 decision=allow(no output)
+Agent general-purpose                                      exit=2 stdout_bytes=0 decision=deny
+Agent explore (wrong case)                                 exit=2 stdout_bytes=0 decision=deny
+Agent Explore isolation=worktree                           exit=2 stdout_bytes=0 decision=deny
+Agent Explore isolation=remote                             exit=2 stdout_bytes=0 decision=deny
+Agent web-fetch isolation=remote                           exit=2 stdout_bytes=0 decision=deny
+Agent no subagent_type                                     exit=2 stdout_bytes=0 decision=deny
+Task Explore (other delegation tool)                       exit=2 stdout_bytes=0 decision=deny
+CronCreate (other delegation tool)                         exit=2 stdout_bytes=0 decision=deny
+Bash (ordinary tool, fast path)                            exit=0 stdout_bytes=0 decision=allow(no output)
+== same Explore payload inside a linked crewmate worktree (inert) ==
+Agent general-purpose in linked worktree, no flag  exit=0
