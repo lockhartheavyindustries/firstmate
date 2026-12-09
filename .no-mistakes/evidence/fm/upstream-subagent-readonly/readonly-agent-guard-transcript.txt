@@ -1,0 +1,35 @@
+== plain-checkout primary, NO config/allow-claude-readonly-agents
+Explore                        exit=2 DENY (deny)
+web-fetch                      exit=2 DENY (deny)
+general-purpose                exit=2 DENY (deny)
+no subtype                     exit=2 DENY (deny)
+explore (lowercase)            exit=2 DENY (deny)
+Explore + trailing space       exit=2 DENY (deny)
+subtype as array               exit=2 DENY (deny)
+Explore isolation=worktree     exit=2 DENY (deny)
+Explore isolation=remote       exit=2 DENY (deny)
+Task tool + Explore            exit=2 DENY (deny)
+Read (control)                 exit=0 allow
+
+== same primary WITH config/allow-claude-readonly-agents
+Explore                        exit=0 allow
+web-fetch                      exit=0 allow
+general-purpose                exit=2 DENY (deny)
+no subtype                     exit=2 DENY (deny)
+explore (lowercase)            exit=2 DENY (deny)
+Explore + trailing space       exit=2 DENY (deny)
+subtype as array               exit=2 DENY (deny)
+Explore isolation=worktree     exit=2 DENY (deny)
+Explore isolation=remote       exit=2 DENY (deny)
+Task tool + Explore            exit=2 DENY (deny)
+Read (control)                 exit=0 allow
+
+== with flag: --tool Agent (CLI mode, no payload)
+exit=127
+== with flag: non-Claude stdin (no --claude) Explore
+exit=127
+
+== (rerun) with flag: --claude --tool Agent (CLI mode, no payload)
+exit=2
+== (rerun) with flag: non-Claude stdin (no --claude) Agent Explore
+exit=2
