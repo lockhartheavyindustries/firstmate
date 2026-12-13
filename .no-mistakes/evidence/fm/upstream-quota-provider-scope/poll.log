@@ -1,0 +1,43 @@
+Docker, network disabled. Real monitor, local quota-axi argument recorder with synthetic healthy then exhausted data.
+
+fm-procevent-quota.sh poll --interval 0.01 --threshold 10 --provider codex --timeout 2
+["--version"]
+["--json","--provider","codex"]
+["--version"]
+["--json","--provider","codex"]
+quota: quota-codex
+status: exhausted
+detail: {"provider":"codex","best":{"scope":"all_models","status":"known","effectivePercentRemaining":0,"runway":{"status":"exhausted_now"}}}
+condition_polls: 2
+
+fm-procevent-quota.sh poll --interval 0.01 --threshold 10 --provider claude
+["--version"]
+["--json","--provider","claude"]
+["--version"]
+["--json","--provider","claude"]
+quota: quota-claude
+status: exhausted
+detail: {"provider":"claude","best":{"scope":"all_models","status":"known","effectivePercentRemaining":0,"runway":{"status":"exhausted_now"}}}
+condition_polls: 2
+
+fm-procevent-quota.sh poll --interval 0.01 --threshold 10 --provider '' --timeout 2
+["--version"]
+["--json"]
+["--version"]
+["--json"]
+quota: quota
+status: exhausted
+detail: {"provider":"aggregate","summary":[{"provider":"claude","best":{"scope":"all_models","status":"known","effectivePercentRemaining":0,"runway":{"status":"exhausted_now"}}},{"provider":"codex","best":{"scope":"all_models","status":"known","effectivePercentRemaining":0,"runway":{"status":"exhausted_now"}}}]}
+condition_polls: 2
+
+fm-procevent-quota.sh poll --interval 0.01 --threshold 10 ''
+["--version"]
+["--json"]
+["--version"]
+["--json"]
+quota: quota
+status: exhausted
+detail: {"provider":"aggregate","summary":[{"provider":"claude","best":{"scope":"all_models","status":"known","effectivePercentRemaining":0,"runway":{"status":"exhausted_now"}}},{"provider":"codex","best":{"scope":"all_models","status":"known","effectivePercentRemaining":0,"runway":{"status":"exhausted_now"}}}]}
+condition_polls: 2
+
+Transcript note: The final command omitted all optional arguments after 10. The driver printed an extra '' because printf %q received no arguments.
